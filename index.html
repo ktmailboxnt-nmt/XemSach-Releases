@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Youtube Home – xem video không quảng cáo</title>
+<meta name="description" content="Youtube Home: app Android xem video không quảng cáo, phát nền khi tắt màn hình, ẩn Shorts và bình luận. Tải APK miễn phí.">
+<meta property="og:title" content="Youtube Home – xem video không quảng cáo">
+<meta property="og:description" content="Chặn quảng cáo, phát nền tắt màn hình vẫn nghe, ẩn Shorts. Android 8 trở lên. Miễn phí.">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f0f;--card:#1b1b1b;--ink:#f3f3f3;--mute:#a7a7a7;--red:#e53935;--line:#2c2c2c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 85% 0%,#5a0f0f 0%,#1a0707 45%,var(--bg) 75%);padding:56px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.brand svg{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 24px #0008}
+.brand b{font-size:22px;font-weight:800}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.08;margin:0 0 14px;font-weight:800}
+.lead{color:var(--mute);font-size:18px;margin:0 0 26px;max-width:34em}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:16px 28px;border-radius:14px;min-height:56px;box-shadow:0 10px 28px #e5393555}
+.dl:hover{filter:brightness(1.08)}
+.dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.meta{color:var(--mute);font-size:14px;margin-top:12px}
+.phone{justify-self:center;width:min(270px,80vw);aspect-ratio:9/18;background:#000;border:8px solid #262626;border-radius:34px;overflow:hidden;box-shadow:0 30px 60px #000a;display:flex;flex-direction:column}
+.phone .bar{height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #222;font-weight:800;font-size:14px}
+.phone .bar i{width:22px;height:15px;background:var(--red);border-radius:4px;display:inline-block;position:relative}
+.phone .bar i::after{content:"";position:absolute;left:8px;top:4px;border-left:7px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.vid{padding:10px 12px 4px}
+.thumb{aspect-ratio:16/9;border-radius:10px;position:relative;overflow:hidden}
+.thumb span{position:absolute;right:6px;bottom:6px;background:#000c;font-size:10px;padding:1px 5px;border-radius:4px}
+.ln{height:8px;border-radius:4px;background:#333;margin:8px 0 0}
+.ln.s{width:60%;background:#262626;margin-top:6px}
+.noad{margin:auto 12px 14px;background:#132a17;color:#7ee28f;font-size:12px;font-weight:600;padding:8px 10px;border-radius:10px;text-align:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phone{width:min(230px,70vw)}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand">
+        <svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" fill="#d32f2f"/><path fill="#fff" d="M36 36h36q8 0 8 8v20q0 8-8 8H36q-8 0-8-8V44q0-8 8-8z"/><path fill="#d32f2f" d="M48 45v18l15-9z"/></svg>
+        <b>Youtube Home</b>
+      </div>
+      <h1>Xem video không quảng cáo, tắt màn hình vẫn nghe</h1>
+      <p class="lead">App Android nhẹ, miễn phí, không cần tài khoản. Chặn quảng cáo, phát nền, ẩn Shorts — hợp cả điện thoại lẫn màn hình Android trên ô tô.</p>
+      <a class="dl" id="dl" href="https://github.com/ktmailboxnt-nmt/XemSach-Releases/releases/latest">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+        <span id="dlText">Tải APK</span>
+      </a>
+      <div class="meta" id="meta">Android 8 trở lên · miễn phí</div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="bar"><i></i>Youtube Home</div>
+      <div class="vid"><div class="thumb" style="background:linear-gradient(135deg,#3b1d6e,#b14a8a)"><span>4:14</span></div><div class="ln"></div><div class="ln s"></div></div>
+      <div class="vid"><div class="thumb" style="background:linear-gradient(135deg,#7a4a12,#e0a23a)"><span>2:03:15</span></div><div class="ln"></div><div class="ln s"></div></div>
+      <div class="noad">Đã bỏ qua quảng cáo ✓</div>
+    </div>
+  </div>
+</header>
+
+<style>
+section{padding:44px 0}
+h2{font-size:28px;line-height:1.15;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.f svg{width:30px;height:30px;margin-bottom:8px}
+.f b{display:block;font-size:17px;margin-bottom:4px}
+.f p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section>
+  <div class="wrap">
+    <h2>Có gì trong app</h2>
+    <div class="grid" id="features"></div>
+  </div>
+</section>
+
+<style>
+.steps{counter-reset:s;display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:15px}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;color:var(--mute);font-size:15px}
+</style>
+<section style="background:#141414">
+  <div class="wrap">
+    <h2>Cài đặt trong 1 phút</h2>
+    <ol class="steps">
+      <li><div><b>Bấm "Tải APK" ở trên</b><span>File khoảng 5 MB, tải bằng trình duyệt trên điện thoại hoặc màn ô tô.</span></div></li>
+      <li><div><b>Mở file vừa tải</b><span>Nếu máy hỏi, bật "Cho phép cài từ nguồn này" cho trình duyệt rồi quay lại.</span></div></li>
+      <li><div><b>Bấm Cài đặt và mở app</b><span>Cho phép thông báo để hiện nút điều khiển khi phát nền.</span></div></li>
+      <li><div><b>Tự cập nhật về sau</b><span>Khi có bản mới, nút bánh răng trong app hiện chấm đỏ — bấm "Cập nhật ngay".</span></div></li>
+    </ol>
+    <h2 style="margin-top:36px">Bản mới nhất</h2>
+    <div class="notes" id="notes">Đang tải thông tin…</div>
+  </div>
+</section>
+
+<style>
+footer{padding:28px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.share button{background:#262626;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font:600 15px inherit;font-family:inherit;min-height:44px;cursor:pointer}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="share"><button id="copy" type="button">Chép link trang này để gửi bạn bè</button><span id="copied"></span></div>
+    Youtube Home là app độc lập, không liên quan tới YouTube hay Google. App mở trang m.youtube.com; điều khoản của YouTube vẫn áp dụng cho nội dung bạn xem. App không thu thập dữ liệu, cài đặt chỉ lưu trên máy.
+  </div>
+</footer>
+
+<script>
+{
+  const F = [
+    ['M3 3l18 18M10.6 5.1A9 9 0 0 1 21 12a9 9 0 0 1-1.6 5.1M6 6.2A9 9 0 0 0 12 21a9 9 0 0 0 5.8-2.2', 'Chặn quảng cáo', 'Quảng cáo nào hiện ra cũng được tắt tiếng, tua hết và bỏ qua tự động.'],
+    ['M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6z', 'Phát nền', 'Tắt màn hình hay mở app khác vẫn nghe tiếp. Điều khiển ngay trên thông báo và tai nghe Bluetooth.'],
+    ['M4 4h16v16H4zM4 4l16 16', 'Ẩn Shorts, bình luận', 'Trang gọn gàng, link Shorts mở thành video thường. Bật lại được trong Cài đặt.'],
+    ['M3 5h7v6H3zM13 6h8M13 9h5M3 14h7v6H3zM13 15h8M13 18h5', 'Danh sách gọn', 'Ảnh nhỏ bên trái, chữ bên phải — dễ chọn bài trên màn hình ô tô.'],
+    ['M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', 'Toàn màn hình', 'Tự xoay theo video, nút phóng đầy màn hình cắt viền đen.'],
+    ['M12 4v4M4 12a8 8 0 1 0 2.3-5.7L4 8.6M4 4v4.6h4.6', 'Tự cập nhật', 'Có bản mới là app báo, bấm một nút là cài xong.'],
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('features').innerHTML = F.map(([d, t, p]) =>
+    `<div class="f"><svg viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg><b>${t}</b><p>${p}</p></div>`).join('');
+
+  const mb = n => (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+  fetch('https://api.github.com/repos/ktmailboxnt-nmt/XemSach-Releases/releases/latest')
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(rel => {
+      const apk = (rel.assets || []).find(a => a.name.endsWith('.apk'));
+      const build = (rel.tag_name || '').replace('build-', '');
+      if (apk) {
+        document.getElementById('dl').href = apk.browser_download_url;
+        document.getElementById('dlText').textContent = 'Tải APK · bản ' + build;
+      }
+      const d = new Date(rel.published_at);
+      document.getElementById('meta').textContent =
+        (apk ? mb(apk.size) + ' · ' : '') + 'cập nhật ' + d.toLocaleDateString('vi-VN') + ' · Android 8 trở lên · miễn phí';
+      const notes = (rel.body || '').trim();
+      document.getElementById('notes').textContent = 'Bản ' + build + (notes ? '\n\n' + notes : '');
+    })
+    .catch(() => { document.getElementById('notes').textContent = 'Xem các bản ở trang Releases trên GitHub.'; });
+
+  document.getElementById('copy').addEventListener('click', () => {
+    const msg = document.getElementById('copied');
+    navigator.clipboard.writeText(location.href.split('#')[0])
+      .then(() => msg.textContent = 'Đã chép link ✓')
+      .catch(() => msg.textContent = location.href.split('#')[0]);
+  });
+}
+</script>
+</body>
+</html>
