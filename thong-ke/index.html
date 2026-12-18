@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thống kê Youtube Home</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#0f0f0f);--card:light-dark(#fff,#1a1a1a);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#666,#a3a3a3);--line:light-dark(#e6e6e6,#2a2a2a);--red:#e53935;--soft:light-dark(#fde3e2,#3a1514)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff;padding:26px 0 30px}
+.top h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;margin:0 0 6px;font-weight:800}
+.top p{margin:0;opacity:.9;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:-18px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 6px 18px #0000000f}
+.k b{display:block;font-size:40px;line-height:1.1;font-weight:800}
+.k span{color:var(--mute);font-size:14px}
+.k.hi b{color:var(--red)}
+</style>
+<header class="top"><div class="w">
+  <h1 id="head">Lượt tải Youtube Home</h1>
+  <p id="stamp"></p>
+</div></header>
+<div class="w"><div class="kpis" id="kpis"></div></div>
+
+<style>
+section{padding:30px 0 8px}
+h2{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .lb{font-weight:600}.row .lb small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.bar{height:22px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:6px}
+.row .n{text-align:end;font-weight:800;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:10px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.col i{width:100%;max-width:34px;background:var(--red);border-radius:5px 5px 0 0;min-height:2px}
+.col i.z{background:var(--line)}
+.col span{font-size:11px;color:var(--mute)}
+.col em{font-style:normal;font-size:12px;font-weight:700}
+.note{color:var(--mute);font-size:14px;margin:26px 0 40px;line-height:1.6}
+</style>
+<section><div class="w">
+  <h2>Lượt tải theo từng bản</h2>
+  <p class="sub">Gồm cả tải từ trang chia sẻ lẫn cập nhật trong app.</p>
+  <div class="card" id="builds"></div>
+</div></section>
+
+
+
+<div class="w"><p class="note">Số liệu lấy trực tiếp từ GitHub mỗi khi mở trang (tải lại trang để xem số mới). Lượt tải gồm cả tải từ trang chia sẻ lẫn cập nhật trong app.</p></div>
+
+<script>
+{
+const $ = i => document.getElementById(i);
+const fmt = n => n.toLocaleString('vi-VN');
+const d8 = s => new Date(s).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'});
+$('stamp').textContent = 'Đang lấy số liệu…';
+fetch('https://api.github.com/repos/ktmailboxnt-nmt/XemSach-Releases/releases?per_page=100')
+ .then(r => r.ok ? r.json() : Promise.reject(r.status))
+ .then(rels => {
+  const B = [];
+  rels.forEach(r => (r.assets||[]).forEach(a => { if (a.name.endsWith('.apk')) B.push({build: parseInt((r.tag_name||'').replace('build-',''),10)||0, date: r.published_at, dl: a.download_count}); }));
+  B.sort((a,b) => a.build - b.build);
+  const total = B.reduce((s,b)=>s+b.dl,0);
+  const latest = B[B.length-1] || {build:'–',dl:0};
+  $('stamp').textContent = 'Số liệu lúc ' + new Date().toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
+  $('head').textContent = fmt(total) + ' lượt tải Youtube Home';
+  const K = [['hi', total, 'tổng lượt tải APK'], ['', latest.dl, 'lượt tải bản mới nhất (bản ' + latest.build + ')'], ['', B.length, 'bản đã phát hành']];
+  $('kpis').innerHTML = K.map(([c,n,t]) => `<div class="k ${c}"><b>${fmt(n)}</b><span>${t}</span></div>`).join('');
+  const max = Math.max(1, ...B.map(b=>b.dl));
+  $('builds').innerHTML = B.slice().reverse().map(b =>
+   `<div class="row"><div class="lb">Bản ${b.build}<small>${d8(b.date)}</small></div><div class="bar"><i style="width:${b.dl/max*100}%"></i></div><div class="n">${fmt(b.dl)}</div></div>`).join('');
+ })
+ .catch(e => { $('stamp').textContent = 'Không lấy được số liệu (' + e + '). Kiểm tra mạng rồi tải lại trang.'; });
+}
+</script>
+</body>
+</html>
